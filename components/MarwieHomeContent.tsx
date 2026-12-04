@@ -30,6 +30,16 @@ const experienceRoles: ExperienceRole[] = [
     ]
   },
   {
+    role: "Full-Stack Developer",
+    org: "eLhui: Pawn to Ipon · Cebuana Lhuillier × AWS Hackathon (3rd Place)",
+    period: "Dec 2026",
+    lead: "Won 3rd Place in the Cebuana Lhuillier Hackathon in partnership with AWS by building “Sangla na Walang Pinsala” — a Pawn-to-Ipon financial inclusion web app.",
+    more: [
+      "Built Taglish-first mobile onboarding, branch locator, and guided savings flows for everyday Filipino customers",
+      "Implemented dedicated customer and staff views deployed on Vercel with AWS-backed architecture"
+    ]
+  },
+  {
     role: "Full-Stack & Web3 Developer",
     org: "OrgVault · Binance Hackathon",
     period: "Nov 2026",
@@ -75,7 +85,7 @@ const stackRows = [
   },
   {
     category: "Cloud & Tools",
-    items: "Vercel, Netlify, GitHub Actions, Git, Visual Studio, VS Code, IntelliJ IDEA"
+    items: "AWS, Vercel, Netlify, GitHub Actions, Git, Visual Studio, VS Code, IntelliJ IDEA"
   },
   {
     category: "Design & CMS",
@@ -85,6 +95,7 @@ const stackRows = [
 
 const projectTags: Record<string, string> = {
   "Marajo Group": "Real estate",
+  "eLhui: Pawn to Ipon": "3rd Place · AWS",
   "TAGA-asK AI": "2nd Runner Up",
   OrgVault: "Web3 · BSC",
   "Suri.AI": "AI Fact-Check",
@@ -97,6 +108,7 @@ const projectTags: Record<string, string> = {
 
 const projectSubtitles: Record<string, string> = {
   "Marajo Group": "Real estate listings, booking flows, and admin dashboard on Next.js & Supabase",
+  "eLhui: Pawn to Ipon": "3rd Place Cebuana Lhuillier × AWS Hackathon — turning pawn transactions into structured savings",
   "TAGA-asK AI": "Citation-backed campus RAG assistant and interactive map for University of Makati",
   OrgVault: "Guarded student-org treasury on BNB Smart Chain with Gemini AI receipt checks",
   "Suri.AI": "AI claim verification platform surfacing credible sources and debunked news",
@@ -234,16 +246,16 @@ export function HeroMetricsAndSpotlights() {
         </a>
 
         <a
-          href="https://taga-askai.vercel.app"
+          href="https://ecebuana-lhui.vercel.app/"
           target="_blank"
           rel="noreferrer"
           className="focus-ring group relative flex flex-col gap-1 text-left"
         >
           <span className="text-[26px] font-medium tracking-[-0.03em] tabular-nums text-[#111113] dark:text-[#ececee] sm:text-[30px]">
-            2nd
+            2×
           </span>
           <span className="text-[13px] text-[#6e6e73] dark:text-[#8b8b91] sm:text-[14px]">
-            AI Hackathon
+            Hackathon podium
           </span>
           <ArrowUpRight
             className="absolute right-0 top-1 h-4 w-4 text-[#8a8a8f] transition duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#111113] dark:text-[#737379] dark:group-hover:text-[#ececee]"
@@ -268,8 +280,44 @@ export function HeroMetricsAndSpotlights() {
         </a>
       </div>
 
-      {/* 2 Spotlight Banner Cards (Crimson Mesh + Sky Pixel Mascot) */}
+      {/* Spotlight Banner Cards */}
       <div className="relative flex flex-col gap-3.5">
+        {/* Card 0: Cebuana Lhuillier × AWS 3rd Place Banner */}
+        <a
+          href="https://ecebuana-lhui.vercel.app/"
+          target="_blank"
+          rel="noreferrer"
+          className="focus-ring group relative flex items-center gap-4 overflow-hidden rounded-[14px] border border-white/15 bg-gradient-to-br from-[#0b336e] via-[#0e3f87] to-[#071f45] px-5 py-5 text-white shadow-[0_8px_24px_rgba(11,51,110,0.22)] transition hover:shadow-[0_12px_30px_rgba(11,51,110,0.32)] sm:px-6"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full bg-[#f59e0b]/25 blur-2xl"
+          />
+          <span className="relative flex min-w-0 flex-1 flex-col gap-1.5">
+            <span className="text-[11.5px] font-bold uppercase tracking-[0.07em] text-[#fde68a]">
+              3rd Place · Cebuana Lhuillier × AWS Hackathon
+            </span>
+            <span className="text-[17px] font-medium leading-snug text-white group-hover:underline group-hover:underline-offset-4">
+              eLhui: Pawn to Ipon — Sangla na Walang Pinsala
+            </span>
+            <span className="max-w-[430px] text-[13.5px] leading-[1.5] text-white/85">
+              Taglish-first financial inclusion web app helping everyday Filipinos turn pawn transactions into structured savings.
+            </span>
+          </span>
+
+          <span className="relative hidden shrink-0 items-center gap-1.5 text-[14px] font-bold tracking-[0.03em] text-white sm:inline-flex">
+            <span>eLhui</span>
+            <span className="rounded bg-[#f59e0b]/25 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-[#fde68a]">
+              AWS
+            </span>
+          </span>
+
+          <ArrowRight
+            className="relative h-4 w-4 shrink-0 text-white/85 transition-transform duration-150 group-hover:translate-x-1"
+            aria-hidden
+          />
+        </a>
+
         {/* Card 1: Deep Crimson Mesh Banner */}
         <a
           href="https://taga-askai.vercel.app"
@@ -431,8 +479,8 @@ export function ProjectsRowsSection() {
     (project) => project.name !== "NC III Graphic Design Work"
   );
 
-  const featuredProjects = validProjects.slice(0, 4);
-  const personalProjects = validProjects.slice(4);
+  const featuredProjects = validProjects.slice(0, 5);
+  const personalProjects = validProjects.slice(5);
 
   const visibleFeatured = showAllFeatured ? featuredProjects : featuredProjects.slice(0, 3);
   const visiblePersonal = showAllPersonal ? personalProjects : personalProjects.slice(0, 3);

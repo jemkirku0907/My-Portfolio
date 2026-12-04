@@ -56,5 +56,5 @@ export function answerPortfolioQuestion(prompt: string) {
     return `${profile.name} is a ${profile.title} based in the ${profile.location}. ${profile.tagline}`;
   }
 
-  return "I can answer questions about Jemkirk's projects, services, skills, certificates, experience, and contact details. Try asking about OrgVault, TAGA-asK AI, Suri.AI, Marajo Group, PharSayo, QUACC, NC III, or his tech stack.";
+  return "I can answer questions about Jemkirk's projects, services, skills, certificates, experience, and contact details. Try asking about eLhui (Cebuana × AWS 3rd Place), OrgVault, TAGA-asK AI, Suri.AI, Marajo Group, PharSayo, QUACC, NC III, or his tech stack.";
 }

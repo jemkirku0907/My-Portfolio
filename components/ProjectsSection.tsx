@@ -73,7 +73,10 @@ function ProjectCard({
   project: ProjectItem;
   onOpenDetails: () => void;
 }) {
-  const isHackathonWinner = project.status.toLowerCase().includes("runner up");
+  const isHackathonWinner =
+    project.status.toLowerCase().includes("runner up") ||
+    project.status.toLowerCase().includes("place") ||
+    project.status.toLowerCase().includes("winner");
   const isMiniGame = project.status.toLowerCase().includes("mini game");
   const hasExternalLink = Boolean(project.href && project.href.startsWith("http"));
   const hasInternalLink = Boolean(project.href && project.href.startsWith("/"));

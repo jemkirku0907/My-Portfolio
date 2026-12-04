@@ -46,6 +46,22 @@ export const projects = [
     ]
   },
   {
+    name: "eLhui: Pawn to Ipon",
+    description:
+      "Financial inclusion web app (“Sangla na Walang Pinsala”) built for the Cebuana Lhuillier Hackathon in partnership with AWS, winning 3rd Place. Helps everyday Filipinos turn pawn transactions into structured savings (ipon) with guided account creation, branch locator, customer app flows, and staff tools.",
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "AWS", "Vercel"],
+    href: "https://ecebuana-lhui.vercel.app/",
+    image: "/projects/ecebuana-preview.png",
+    status: "Hackathon 3rd Place",
+    role: "Full-Stack Developer (Cebuana Lhuillier × AWS Hackathon)",
+    problem: "Many pawnshop customers cycle through short-term loans without a clear, guided path toward building lasting savings.",
+    highlights: [
+      "Won 3rd Place at the Cebuana Lhuillier Hackathon in partnership with AWS",
+      "Built the Taglish-first “Pawn to Ipon” mobile-friendly onboarding, customer app experience, and branch locator",
+      "Designed separate customer and staff workflows tailored for practical microfinance adoption"
+    ]
+  },
+  {
     name: "TAGA-asK AI",
     description:
       "AI-powered verified campus knowledge companion and student assistant for the University of Makati (UMak). Built with Team DoErrorIn, providing instant citation-backed answers grounded strictly in official institutional documents and the UMak Student Handbook, interactive campus map visualization, and Taglish natural language query resolution. Awarded 2nd Runner Up in the hackathon.",
@@ -270,6 +286,11 @@ export const timeline = [
     year: "2026 - Present",
     title: "Officium Inc. / Marajo Group",
     body: "Currently working on real-world web projects for Officium Inc. and Marajo Group across Next.js, Supabase, Vercel, booking flows, dashboards, and integrations."
+  },
+  {
+    year: "Dec 2026",
+    title: "eLhui: Pawn to Ipon — 3rd Place (Cebuana Lhuillier × AWS Hackathon)",
+    body: "Won 3rd Place in the Cebuana Lhuillier Hackathon in partnership with AWS by building eLhui: Pawn to Ipon, a Taglish-first web platform helping Filipinos transition from pawning to structured savings."
   },
   {
     year: "Nov 2026",

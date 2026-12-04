@@ -195,6 +195,12 @@ def build_resume():
     y = section(c, "Selected Projects", y + 1)
     projects = [
         (
+            "eLhui: Pawn to Ipon (Cebuana Lhuillier x AWS Hackathon - 3rd Place)",
+            "Dec 2026",
+            "Next.js, TypeScript, Tailwind CSS, AWS, Vercel",
+            "Built a Taglish-first financial inclusion web app helping Filipinos turn pawn transactions into structured savings, winning 3rd Place.",
+        ),
+        (
             "OrgVault - Guarded AI Treasury (Binance Hackathon)",
             "Nov 2026",
             "Next.js, TypeScript, Solidity, BNB Smart Chain, Gemini AI, EIP-712",
@@ -211,12 +217,6 @@ def build_resume():
             "2026 - Present",
             "Next.js, Supabase, PostgreSQL, Vercel",
             "Built property listings, booking-system improvements, admin dashboard functionality, responsive UI updates, and deployment work.",
-        ),
-        (
-            "PharSayo Medication Management PWA",
-            "2026",
-            "PWA, React, AI, Healthcare",
-            "Created a barangay health medication tool with role-based access, medication scanning, adherence tracking, and dashboards.",
         ),
         (
             "Suri.AI Fact-Checking Platform",
@@ -254,6 +254,7 @@ def build_resume():
 
     y = section(c, "Training and Certifications", y + 1)
     certs = (
+        "Cebuana Lhuillier x AWS Hackathon (eLhui) - 3rd Place, December 2026 | "
         "Data Privacy Awareness (Cybersecurity Awareness Month 2026) - DICT Caraga Region, October 2026 | "
         "Binance Hackathon (OrgVault) - Participant, November 2026 | "
         "TAGA-asK AI Hackathon - 2nd Runner Up, October 2026 | "
