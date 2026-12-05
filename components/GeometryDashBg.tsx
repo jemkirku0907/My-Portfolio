@@ -70,13 +70,17 @@ export function GeometryDashBg() {
     let cubeY = 0;
     let cubeVy = 0;
     let cubeAngle = 0; // radians
-    let targetAngle = 0;
     let onGround = true;
 
-    const GRAVITY = 155; // logical px / s^2
-    const JUMP_VY = -64; // logical px / s
-    const PAD_JUMP_VY = -80;
-    const SCROLL_SPEED = 36; // logical px / s
+    // Snappy Geometry Dash physics (verified kinematics):
+    // Flat jump: t_apex = 84/220 = 0.382s, H_max = 16.0px (clears 10px block & 7px spike cleanly)
+    // Pad jump:  t_apex = 112/220 = 0.509s, H_max = 28.5px (clears 20px block cleanly)
+    const GRAVITY = 220; // logical px / s^2
+    const JUMP_VY = -84; // logical px / s
+    const DOUBLE_SPIKE_VY = -90;
+    const PAD_JUMP_VY = -112;
+    const SCROLL_SPEED = 42; // logical px / s
+    const AIR_SPIN_SPEED = Math.PI / ((2 * Math.abs(JUMP_VY)) / GRAVITY); // exact 180° per flat jump
 
     let segments: Segment[] = [];
     let towers: BgTower[] = [];
@@ -101,8 +105,8 @@ export function GeometryDashBg() {
       let cursor = startX;
 
       // Flat safe run-up
-      segments.push({ x: cursor, w: BLOCK_UNIT * 3, topOffset: 0 });
-      cursor += BLOCK_UNIT * 3;
+      segments.push({ x: cursor, w: BLOCK_UNIT * 4, topOffset: 0 });
+      cursor += BLOCK_UNIT * 4;
 
       if (kind === "spike") {
         segments.push({ x: cursor, w: BLOCK_UNIT * 4, topOffset: 0, hasSpike: true });
@@ -117,36 +121,36 @@ export function GeometryDashBg() {
         });
         cursor += BLOCK_UNIT * 5;
       } else if (kind === "block") {
-        segments.push({ x: cursor, w: BLOCK_UNIT * 2, topOffset: BLOCK_UNIT });
-        cursor += BLOCK_UNIT * 2;
-        segments.push({ x: cursor, w: BLOCK_UNIT * 2, topOffset: 0 });
-        cursor += BLOCK_UNIT * 2;
-      } else if (kind === "step2") {
-        // 2-step GD block staircase
         segments.push({ x: cursor, w: BLOCK_UNIT * 3, topOffset: BLOCK_UNIT });
         cursor += BLOCK_UNIT * 3;
-        segments.push({ x: cursor, w: BLOCK_UNIT * 3, topOffset: BLOCK_UNIT * 2 });
+        segments.push({ x: cursor, w: BLOCK_UNIT * 3, topOffset: 0 });
         cursor += BLOCK_UNIT * 3;
-        segments.push({ x: cursor, w: BLOCK_UNIT * 2, topOffset: 0 });
-        cursor += BLOCK_UNIT * 2;
+      } else if (kind === "step2") {
+        // 2-step GD block staircase with enough runway per step for clean hops
+        segments.push({ x: cursor, w: BLOCK_UNIT * 4, topOffset: BLOCK_UNIT });
+        cursor += BLOCK_UNIT * 4;
+        segments.push({ x: cursor, w: BLOCK_UNIT * 4, topOffset: BLOCK_UNIT * 2 });
+        cursor += BLOCK_UNIT * 4;
+        segments.push({ x: cursor, w: BLOCK_UNIT * 3, topOffset: 0 });
+        cursor += BLOCK_UNIT * 3;
       } else if (kind === "step3") {
-        // 3-step GD block staircase + jump pad bounce!
-        segments.push({ x: cursor, w: BLOCK_UNIT * 2, topOffset: 0, hasPad: true });
-        cursor += BLOCK_UNIT * 2;
-        segments.push({ x: cursor, w: BLOCK_UNIT * 3, topOffset: BLOCK_UNIT * 2 });
+        // Jump pad -> 2-block ledge -> 3-block ledge -> step down
+        segments.push({ x: cursor, w: BLOCK_UNIT * 3, topOffset: 0, hasPad: true });
         cursor += BLOCK_UNIT * 3;
-        segments.push({ x: cursor, w: BLOCK_UNIT * 3, topOffset: BLOCK_UNIT * 3 });
-        cursor += BLOCK_UNIT * 3;
+        segments.push({ x: cursor, w: BLOCK_UNIT * 4, topOffset: BLOCK_UNIT * 2 });
+        cursor += BLOCK_UNIT * 4;
+        segments.push({ x: cursor, w: BLOCK_UNIT * 4, topOffset: BLOCK_UNIT * 3 });
+        cursor += BLOCK_UNIT * 4;
         segments.push({ x: cursor, w: BLOCK_UNIT * 3, topOffset: BLOCK_UNIT });
         cursor += BLOCK_UNIT * 3;
       } else if (kind === "pillarGap") {
-        segments.push({ x: cursor, w: BLOCK_UNIT * 2, topOffset: BLOCK_UNIT });
-        cursor += BLOCK_UNIT * 2;
-        // Low trench with spike (cube jumps pillar-to-pillar over it!)
+        segments.push({ x: cursor, w: BLOCK_UNIT * 3, topOffset: BLOCK_UNIT });
+        cursor += BLOCK_UNIT * 3;
+        // Low trench with spike (cube jumps cleanly pillar-to-pillar over it)
         segments.push({ x: cursor, w: BLOCK_UNIT * 2, topOffset: 0, hasSpike: true });
         cursor += BLOCK_UNIT * 2;
-        segments.push({ x: cursor, w: BLOCK_UNIT * 3, topOffset: BLOCK_UNIT * 2 });
-        cursor += BLOCK_UNIT * 3;
+        segments.push({ x: cursor, w: BLOCK_UNIT * 4, topOffset: BLOCK_UNIT * 2 });
+        cursor += BLOCK_UNIT * 4;
       }
 
       return cursor;
@@ -188,7 +192,6 @@ export function GeometryDashBg() {
       cubeY = groundY - CUBE_SIZE;
       cubeVy = 0;
       cubeAngle = 0;
-      targetAngle = 0;
       onGround = true;
 
       // Populate far & mid Bayer-dithered stepped block skyline
@@ -229,7 +232,6 @@ export function GeometryDashBg() {
       if (!onGround) return;
       cubeVy = vy;
       onGround = false;
-      targetAngle = Math.round(cubeAngle / (Math.PI / 2)) * (Math.PI / 2) + Math.PI / 2;
       spawnBurst(cubeX + CUBE_SIZE * 0.4, cubeY + CUBE_SIZE, 6, accent);
     }
 
@@ -264,67 +266,84 @@ export function GeometryDashBg() {
       }
 
       // Current surface height underneath the cube
-      const segLeft = getSegmentAt(cubeX + 2);
-      const segRight = getSegmentAt(cubeX + CUBE_SIZE - 2);
+      const segLeft = getSegmentAt(cubeX + 1.5);
+      const segRight = getSegmentAt(cubeX + CUBE_SIZE - 1.5);
       const currentTopOffset = Math.max(segLeft?.topOffset ?? 0, segRight?.topOffset ?? 0);
       const surfaceY = groundY - currentTopOffset;
 
-      // Auto-pad bounce check
+      // Detect walking off a raised platform -> start real parabolic fall
+      if (onGround && cubeY + CUBE_SIZE < surfaceY - 0.5) {
+        onGround = false;
+        cubeVy = 0;
+      }
+
+      // Auto-pad bounce check (pad sits near center of its 3-block segment so arc clears 20px ledge)
       const centerSeg = getSegmentAt(cubeX + CUBE_SIZE * 0.5);
       if (onGround && centerSeg?.hasPad) {
-        const padCenter = centerSeg.x + centerSeg.w * 0.55;
+        const padCenter = centerSeg.x + centerSeg.w * 0.4;
         if (Math.abs(cubeX + CUBE_SIZE * 0.5 - padCenter) < 4) {
           doJump(PAD_JUMP_VY, true);
         }
       }
 
-      // Lookahead AI auto-jumper (scans upcoming spikes & higher ledges!)
+      // Predictive lookahead AI auto-jumper (jumps cleanly BEFORE obstacles & gaps)
       if (onGround) {
-        const lookMin = cubeX + CUBE_SIZE + 3;
-        const lookMax = cubeX + CUBE_SIZE + 15;
+        const cubeFront = cubeX + CUBE_SIZE;
 
-        for (const s of segments) {
-          // 1. Jump before a higher stepped block!
-          if (s.topOffset > currentTopOffset && s.x >= lookMin - 4 && s.x <= lookMax) {
-            doJump(JUMP_VY);
+        for (let i = 0; i < segments.length; i++) {
+          const s = segments[i];
+          const distToStart = s.x - cubeFront;
+
+          // 1. Jump before a higher stepped block (skip if current segment has a jump pad)
+          if (!centerSeg?.hasPad && s.topOffset > currentTopOffset && distToStart >= 6 && distToStart <= 16) {
+            const heightDiff = s.topOffset - currentTopOffset;
+            doJump(heightDiff > BLOCK_UNIT ? PAD_JUMP_VY : JUMP_VY);
             break;
           }
-          // 2. Jump before single or double spikes!
-          if (s.hasSpike) {
+
+          // 2. Jump across a spiked trench (pillar-to-pillar) right near the pillar edge
+          if (s.hasSpike && s.topOffset < currentTopOffset && distToStart >= -1 && distToStart <= 6) {
+            const nextSeg = segments[i + 1];
+            const needsHigherArc = nextSeg && nextSeg.topOffset > currentTopOffset;
+            doJump(needsHigherArc ? DOUBLE_SPIKE_VY : JUMP_VY);
+            break;
+          }
+
+          // 3. Jump before single or double spikes on the same level
+          if (s.hasSpike && s.topOffset === currentTopOffset) {
             const spikeStartX = s.x + BLOCK_UNIT * 1.4;
-            if (spikeStartX >= lookMin && spikeStartX <= lookMax + 2) {
-              doJump(s.doubleSpike ? JUMP_VY * 1.07 : JUMP_VY);
+            const distToSpike = spikeStartX - cubeFront;
+            if (distToSpike >= 5 && distToSpike <= 14) {
+              doJump(s.doubleSpike ? DOUBLE_SPIKE_VY : JUMP_VY);
               break;
             }
           }
         }
       }
 
-      // Vertical physics & smooth 90-degree Geometry Dash flip
-      if (!onGround || cubeY + CUBE_SIZE < surfaceY) {
+      // Vertical physics & smooth Geometry Dash rotation
+      if (!onGround) {
+        const prevBottom = cubeY + CUBE_SIZE;
         cubeVy += GRAVITY * dt;
         cubeY += cubeVy * dt;
+        cubeAngle += AIR_SPIN_SPEED * dt;
 
-        // Spin smoothly toward next 90-degree quarter turn in air
-        cubeAngle += 5.4 * dt;
-
-        if (cubeY + CUBE_SIZE >= surfaceY) {
+        // Only land when falling downward onto a surface the cube has cleared
+        if (cubeVy >= 0 && cubeY + CUBE_SIZE >= surfaceY && prevBottom <= surfaceY + 6) {
           cubeY = surfaceY - CUBE_SIZE;
           cubeVy = 0;
-          if (!onGround) {
-            onGround = true;
-            // Snap cleanly to 90-degree multiple on landing!
-            cubeAngle = Math.round(cubeAngle / (Math.PI / 2)) * (Math.PI / 2);
-            targetAngle = cubeAngle;
-            spawnBurst(cubeX + 2, cubeY + CUBE_SIZE, 3, false);
-          }
+          onGround = true;
+          cubeAngle = Math.round(cubeAngle / (Math.PI / 2)) * (Math.PI / 2);
+          spawnBurst(cubeX + 2, cubeY + CUBE_SIZE, 4, false);
+        } else if (cubeY + CUBE_SIZE >= groundY) {
+          // Safety floor clamp
+          cubeY = groundY - CUBE_SIZE;
+          cubeVy = 0;
+          onGround = true;
+          cubeAngle = Math.round(cubeAngle / (Math.PI / 2)) * (Math.PI / 2);
         }
       } else {
         cubeY = surfaceY - CUBE_SIZE;
-        // Check if walked off a ledge -> fall & quarter-turn!
-        if (cubeY + CUBE_SIZE < surfaceY - 0.5) {
-          onGround = false;
-        }
       }
 
       // Sliding pixel trail dust while grounded
@@ -473,9 +492,9 @@ export function GeometryDashBg() {
           ctx.fillRect(sx + sw - 1, sy, 1, s.topOffset + 1);
         }
 
-        // Glowing jump pad
+        // Glowing jump pad (aligned with padCenter = s.x + s.w * 0.4)
         if (s.hasPad) {
-          const px = Math.floor(s.x + s.w * 0.5 - 4);
+          const px = Math.floor(s.x + s.w * 0.4 - 4);
           ctx.fillStyle = padColor;
           ctx.fillRect(px, sy - 2, 8, 2);
           ctx.fillRect(px + 2, sy - 3, 4, 1);
@@ -515,10 +534,10 @@ export function GeometryDashBg() {
         ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
       }
 
-      // 4. The Geometry Dash Jumping Cube (rotates 90° in mid-air!)
+      // 4. The Geometry Dash Jumping Cube (rotates cleanly in mid-air)
       ctx.save();
-      const cx = cubeX + CUBE_SIZE / 2;
-      const cy = cubeY + CUBE_SIZE / 2;
+      const cx = Math.round(cubeX + CUBE_SIZE / 2);
+      const cy = Math.round(cubeY + CUBE_SIZE / 2);
       ctx.translate(cx, cy);
       ctx.rotate(cubeAngle);
 
