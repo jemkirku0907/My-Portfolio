@@ -283,6 +283,15 @@ export const certificates = [
     image: "/certificates/dict-ai-scalable-startups-2026.png",
     verifyUrl: "",
     fileUrl: "/certificates/dict-ai-scalable-startups-2026.pdf"
+  },
+  {
+    name: "DevFest Manila 2026 Main Stage - Certificate of Attendance",
+    issuer: "Google Developer Group Manila",
+    date: "11/2026",
+    category: "Seminars & Webinars",
+    image: "/certificates/gdg-devfest-manila-2026.jpg",
+    verifyUrl: "",
+    fileUrl: "/certificates/gdg-devfest-manila-2026.jpg"
   }
 ];
 
