@@ -327,6 +327,58 @@ export const timeline = [
   }
 ];
 
+export const communities = [
+  {
+    name: "Google Developer Group (GDG) Manila",
+    role: "Member",
+    period: "2026 - Present",
+    badge: "GDG",
+    summary:
+      "Active member of the Google Developer Group community in Manila, participating in DevFest Manila Main Stage, DevFest After Hours (with GDG Loyola at Ateneo de Manila University), and developer meetups."
+  },
+  {
+    name: "AWS Community Philippines",
+    role: "Member",
+    period: "2026 - Present",
+    badge: "AWS",
+    summary:
+      "Active member of the AWS developer community in the Philippines—attending sessions at the AWS Philippines office and competing in AWS-partnered builds including 3rd Place at the Cebuana Lhuillier × AWS Hackathon."
+  }
+];
+
+export const communityPhotos = [
+  {
+    src: "/community/gdg-devfest-after-hours.jpg",
+    alt: "DevFest Manila After Hours group photo with Google Developer Group Manila and GDG Loyola",
+    label: "DevFest Manila After Hours · GDG",
+    orientation: "landscape" as const
+  },
+  {
+    src: "/community/aws-day-one.jpg",
+    alt: "Jemkirk and fellow developers at the AWS Philippines Still Day One office wall",
+    label: "AWS Philippines · Still Day One",
+    orientation: "landscape" as const
+  },
+  {
+    src: "/community/google-ph-sign.jpg",
+    alt: "Google Philippines colorful outdoor logo sign",
+    label: "Google Philippines",
+    orientation: "portrait" as const
+  },
+  {
+    src: "/community/gdg-devfest-photobooth.jpg",
+    alt: "DevFest Manila Main Stage photobooth strips from November 28, 2026",
+    label: "DevFest Manila Main Stage",
+    orientation: "portrait" as const
+  },
+  {
+    src: "/community/admu-gdg-loyola.jpg",
+    alt: "Jemkirk at Ateneo de Manila University during DevFest Manila After Hours with GDG Loyola",
+    label: "Ateneo de Manila · GDG Loyola",
+    orientation: "portrait" as const
+  }
+];
+
 export const assistantKnowledge = `
 Portfolio owner: ${profile.name}
 Title: ${profile.title}
@@ -335,6 +387,8 @@ Projects:
 ${projects.map((project) => `- ${project.name}: ${project.description} Tech: ${project.stack.join(", ")}. Status: ${project.status}.`).join("\n")}
 Skills:
 ${skills.map((skill) => `- ${skill.group}: ${skill.items.join(", ")}`).join("\n")}
+Communities:
+${communities.map((community) => `- ${community.name} (${community.role}, ${community.period}): ${community.summary}`).join("\n")}
 Certificates:
 ${certificates.map((certificate) => `- ${certificate.name}, ${certificate.issuer}, ${certificate.date}`).join("\n")}
 `;

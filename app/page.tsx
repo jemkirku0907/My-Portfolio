@@ -3,6 +3,7 @@ import { ContactSection } from "@/components/ContactSection";
 import { GitHubContributions } from "@/components/GitHubContributions";
 import {
   CertificatesRowsSection,
+  CommunitiesSection,
   ExperienceListSection,
   HeroIdentityBlock,
   HeroMetricsAndSpotlights,
@@ -47,6 +48,9 @@ export default function Home() {
 
         {/* Certificates */}
         <CertificatesRowsSection />
+
+        {/* Communities (GDG Manila & AWS) */}
+        <CommunitiesSection />
 
         {/* GitHub Contribution Graph */}
         <section id="github" className="scroll-mt-16 flex flex-col gap-4 lg:scroll-mt-10">

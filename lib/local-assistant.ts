@@ -1,4 +1,4 @@
-import { certificates, profile, projects, services, skills, timeline } from "@/data/portfolio";
+import { certificates, communities, profile, projects, services, skills, timeline } from "@/data/portfolio";
 
 const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9.+#\s]/g, " ");
 
@@ -38,6 +38,10 @@ export function answerPortfolioQuestion(prompt: string) {
 
   if (includesAny(question, ["skill", "stack", "technology", "technologies", "tech", "language", "framework"])) {
     return skills.map((group) => `${group.group}: ${formatList(group.items)}`).join(" | ");
+  }
+
+  if (includesAny(question, ["community", "communities", "gdg", "google developer", "devfest", "aws", "member", "organization", "org"])) {
+    return `Communities & memberships: ${communities.map((c) => `${c.name} (${c.role}, ${c.period}) — ${c.summary}`).join(" | ")}`;
   }
 
   if (includesAny(question, ["certificate", "certification", "cert", "nc iii", "tesda", "hackathon"])) {

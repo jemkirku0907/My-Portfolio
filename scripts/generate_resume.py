@@ -252,17 +252,18 @@ def build_resume():
         y,
     )
 
-    y = section(c, "Training and Certifications", y + 1)
+    y = section(c, "Communities, Training and Certifications", y + 1)
     certs = (
-        "Frontier Tech Trends: AI for Scalable Startups - DICT IIDB, December 2026 | "
-        "Frontier Tech Trends: AI for IT-BPM - DICT IIDB, December 2026 | "
-        "Cebuana Lhuillier x AWS Hackathon (eLhui) - 3rd Place, December 2026 | "
-        "Data Privacy Awareness (Cybersecurity Awareness Month 2026) - DICT Caraga Region, October 2026 | "
-        "Binance Hackathon (OrgVault) - Participant, November 2026 | "
-        "TAGA-asK AI Hackathon - 2nd Runner Up, October 2026 | "
-        "NC III Graphic Design - TESDA, May 2025 | AI Tech 2.0 - Participant, April 2026 | "
-        "Batang Techno Hackathon - Participant, March 2026 | InfoTechnOlympics Web Design - Participant, October 2025 | "
-        "Microcadd / TESDA Graphic Design Training - April-May 2025 | Makati Health Department Work Immersion - March 2025"
+        "Member: Google Developer Group (GDG) Manila & AWS Community Philippines | "
+        "Frontier Tech Trends: AI for Scalable Startups - DICT IIDB, Dec 2026 | "
+        "Frontier Tech Trends: AI for IT-BPM - DICT IIDB, Dec 2026 | "
+        "Cebuana Lhuillier x AWS Hackathon (eLhui) - 3rd Place, Dec 2026 | "
+        "Data Privacy Awareness (Cybersecurity Awareness Month 2026) - DICT Caraga, Oct 2026 | "
+        "Binance Hackathon (OrgVault) - Nov 2026 | "
+        "TAGA-asK AI Hackathon - 2nd Runner Up, Oct 2026 | "
+        "NC III Graphic Design - TESDA, May 2025 | AI Tech 2.0 - Apr 2026 | "
+        "Batang Techno Hackathon - Mar 2026 | InfoTechnOlympics Web Design - Oct 2025 | "
+        "Microcadd / TESDA Graphic Design Training - Apr-May 2025 | Makati Health Dept. Work Immersion - Mar 2025"
     )
     y = paragraph(c, certs, y, size=8.35, leading=9.25)
 

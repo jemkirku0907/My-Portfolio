@@ -3,10 +3,10 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, ArrowUpRight, FileText } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, FileText, X } from "lucide-react";
 import MiniMeMascot from "@/components/MiniMeMascot";
 import { TechKeyboard } from "@/components/TechKeyboard";
-import { certificates, profile, projects, services } from "@/data/portfolio";
+import { certificates, communities, communityPhotos, profile, projects, services } from "@/data/portfolio";
 
 type ProjectItem = (typeof projects)[number];
 
@@ -197,7 +197,7 @@ export function HeroIdentityBlock() {
                 : "max-h-[6.6em] overflow-hidden [mask-image:linear-gradient(#000_calc(100%-1.65em),transparent)] [-webkit-mask-image:linear-gradient(#000_calc(100%-1.65em),transparent)]"
             }`}
           >
-            I&apos;m a full-stack web developer and TESDA NC III designer in the Philippines building practical web apps, custom dashboards, and AI/Web3 prototypes. I work across Next.js, React, TypeScript, Supabase, C#/.NET, and PHP/MySQL—turning manual workflows into clean, reliable software for real teams and hackathons.
+            I&apos;m a full-stack web developer, TESDA NC III designer, and active member of Google Developer Group (GDG) Manila and AWS Community Philippines. I work across Next.js, React, TypeScript, Supabase, C#/.NET, and PHP/MySQL—turning manual workflows into clean, reliable software for real teams and hackathons.
           </p>
 
           <button
@@ -720,6 +720,147 @@ export function CertificatesRowsSection() {
         >
           {showAll ? "Show less" : `+ ${certificates.length - 4} more`}
         </button>
+      ) : null}
+    </section>
+  );
+}
+
+export function CommunitiesSection() {
+  const [selectedPhoto, setSelectedPhoto] = useState<(typeof communityPhotos)[number] | null>(null);
+  const landscapePhotos = communityPhotos.filter((photo) => photo.orientation === "landscape");
+  const portraitPhotos = communityPhotos.filter((photo) => photo.orientation === "portrait");
+
+  return (
+    <section id="communities" className="scroll-mt-16 flex flex-col gap-5 lg:scroll-mt-10">
+      <div className="flex items-baseline justify-between gap-2">
+        <div className="flex items-baseline gap-2">
+          <h2 className="text-[14px] font-medium text-[#6e6e73] dark:text-[#8b8b91]">
+            Communities
+          </h2>
+          <span className="text-[13px] tabular-nums text-[#9a9a9e] dark:text-[#66666c]">
+            0{communities.length}
+          </span>
+        </div>
+        <span className="text-[13px] text-[#9a9a9e] dark:text-[#66666c]">
+          GDG Manila · AWS
+        </span>
+      </div>
+
+      {/* Membership Rows */}
+      <div className="flex flex-col">
+        {communities.map((community) => (
+          <div
+            key={community.name}
+            className="flex flex-col gap-1.5 border-t border-[#ebebea] py-4 dark:border-[#232327]"
+          >
+            <div className="flex items-baseline justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-2">
+                <span
+                  aria-hidden
+                  className={`inline-block h-2 w-2 shrink-0 rounded-full ${
+                    community.badge === "GDG" ? "bg-[#4285F4]" : "bg-[#FF9900]"
+                  }`}
+                />
+                <h3 className="truncate text-[15px] font-medium text-[#111113] dark:text-[#ececee]">
+                  {community.name}
+                </h3>
+                <span className="shrink-0 rounded-full border border-[#e5e5e3] bg-[#f7f7f5] px-2 py-0.5 text-[11px] font-medium text-[#5a5a60] dark:border-[#2c2c31] dark:bg-[#19191c] dark:text-[#a6a6ac]">
+                  {community.role}
+                </span>
+              </div>
+              <span className="shrink-0 text-xs tabular-nums text-[#8a8a8f] dark:text-[#737379]">
+                {community.period}
+              </span>
+            </div>
+            <p className="pl-4 text-[13.5px] leading-[1.6] text-[#5e5e63] dark:text-[#98989f]">
+              {community.summary}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      {/* Community Event Photo Bento */}
+      <div className="flex flex-col gap-2.5">
+        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          {landscapePhotos.map((photo) => (
+            <button
+              key={photo.src}
+              type="button"
+              onClick={() => setSelectedPhoto(photo)}
+              className="focus-ring group relative aspect-[16/10] w-full overflow-hidden rounded-[10px] border border-[#ebebea] bg-[#ededec] text-left dark:border-[#232327] dark:bg-[#1c1c20]"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, 320px"
+                className="object-cover transition duration-500 group-hover:scale-105"
+              />
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-3 pb-2 pt-6 text-[12px] font-medium text-white">
+                {photo.label}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-3 gap-2.5">
+          {portraitPhotos.map((photo) => (
+            <button
+              key={photo.src}
+              type="button"
+              onClick={() => setSelectedPhoto(photo)}
+              className="focus-ring group relative aspect-[3/4] w-full overflow-hidden rounded-[10px] border border-[#ebebea] bg-[#ededec] text-left dark:border-[#232327] dark:bg-[#1c1c20]"
+            >
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 640px) 33vw, 212px"
+                className="object-cover transition duration-500 group-hover:scale-105"
+              />
+              <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent px-2.5 pb-2 pt-5 text-[11px] font-medium text-white">
+                {photo.label}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Lightbox Preview */}
+      {selectedPhoto ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedPhoto.label}
+          onClick={() => setSelectedPhoto(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+        >
+          <div
+            onClick={(event) => event.stopPropagation()}
+            className="relative max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-[#111113] shadow-2xl"
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedPhoto(null)}
+              aria-label="Close photo preview"
+              className="focus-ring absolute right-3 top-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white transition hover:bg-black/80"
+            >
+              <X className="h-4 w-4" aria-hidden />
+            </button>
+            <div className="relative flex max-h-[82vh] w-full items-center justify-center bg-black">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={selectedPhoto.src}
+                alt={selectedPhoto.alt}
+                className="max-h-[82vh] w-auto object-contain"
+              />
+            </div>
+            <div className="flex items-center justify-between gap-2 px-4 py-3 text-xs text-white/85">
+              <span className="font-medium">{selectedPhoto.label}</span>
+              <span className="text-white/55">Click outside to close</span>
+            </div>
+          </div>
+        </div>
       ) : null}
     </section>
   );

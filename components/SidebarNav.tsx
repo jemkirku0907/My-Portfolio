@@ -93,6 +93,7 @@ const sectionLinks: SectionNavItem[] = [
   { label: "Experience", href: "/#experience", sectionId: "experience" },
   { label: "Skills", href: "/#skills", sectionId: "skills" },
   { label: "Certificates", href: "/#certificates", sectionId: "certificates" },
+  { label: "Communities", href: "/#communities", sectionId: "communities" },
   { label: "GitHub", href: "/#github", sectionId: "github" },
   { label: "About", href: "/#about", sectionId: "about" },
   { label: "Outside Code", href: "/#beyond-code", sectionId: "beyond-code" }
@@ -105,6 +106,7 @@ const OBSERVED_SECTIONS = [
   "projects",
   "skills",
   "certificates",
+  "communities",
   "github",
   "experience",
   "contact"
