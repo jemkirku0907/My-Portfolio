@@ -11,7 +11,9 @@ const CATEGORIES = ["All", "Hackathons", "Seminars & Webinars", "Certifications"
 type CategoryFilter = (typeof CATEGORIES)[number];
 
 function getShortIssuer(issuer: string) {
-  if (issuer.includes("DICT")) return "DICT 13";
+  if (issuer.includes("Caraga")) return "DICT 13";
+  if (issuer.includes("ICT Industry Development Bureau")) return "DICT IIDB";
+  if (issuer.includes("DICT")) return "DICT";
   if (issuer.includes("TESDA")) return "TESDA";
   if (issuer.includes("Batangas")) return "BatStateU";
   if (issuer.includes("Makati")) return "UMak";

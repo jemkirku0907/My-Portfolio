@@ -265,6 +265,24 @@ export const certificates = [
     image: "/certificates/dict-data-privacy-awareness-2026.png",
     verifyUrl: "",
     fileUrl: "/certificates/dict-data-privacy-awareness-2026.pdf"
+  },
+  {
+    name: "Frontier Tech Trends: AI for IT-BPM Webinar - Certificate of Attendance",
+    issuer: "Department of Information and Communications Technology (DICT) – ICT Industry Development Bureau",
+    date: "12/2026",
+    category: "Seminars & Webinars",
+    image: "/certificates/dict-ai-it-bpm-2026.png",
+    verifyUrl: "",
+    fileUrl: "/certificates/dict-ai-it-bpm-2026.pdf"
+  },
+  {
+    name: "Frontier Tech Trends: AI for Scalable Startups Webinar - Certificate of Attendance",
+    issuer: "Department of Information and Communications Technology (DICT) – ICT Industry Development Bureau",
+    date: "12/2026",
+    category: "Seminars & Webinars",
+    image: "/certificates/dict-ai-scalable-startups-2026.png",
+    verifyUrl: "",
+    fileUrl: "/certificates/dict-ai-scalable-startups-2026.pdf"
   }
 ];
 

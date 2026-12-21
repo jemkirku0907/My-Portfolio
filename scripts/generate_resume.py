@@ -254,6 +254,8 @@ def build_resume():
 
     y = section(c, "Training and Certifications", y + 1)
     certs = (
+        "Frontier Tech Trends: AI for Scalable Startups - DICT IIDB, December 2026 | "
+        "Frontier Tech Trends: AI for IT-BPM - DICT IIDB, December 2026 | "
         "Cebuana Lhuillier x AWS Hackathon (eLhui) - 3rd Place, December 2026 | "
         "Data Privacy Awareness (Cybersecurity Awareness Month 2026) - DICT Caraga Region, October 2026 | "
         "Binance Hackathon (OrgVault) - Participant, November 2026 | "
