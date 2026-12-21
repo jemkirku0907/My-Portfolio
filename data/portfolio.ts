@@ -364,8 +364,8 @@ export const communityPhotos = [
   },
   {
     src: "/community/aws-day-one.jpg",
-    alt: "Jemkirk and fellow developers at the AWS Philippines Still Day One office wall",
-    label: "AWS Philippines · Still Day One",
+    alt: "Jemkirk and fellow developers at the AWS Philippines It's Still Day One office wall",
+    label: "AWS Philippines · It's Still Day One",
     orientation: "landscape" as const
   },
   {
