@@ -20,13 +20,13 @@ type ExperienceRole = {
 
 const experienceRoles: ExperienceRole[] = [
   {
-    role: "Full-Stack Web Developer",
+    role: "Full-Stack Web Developer Intern",
     org: "Officium Inc. / Marajo Group",
-    period: "2026 to Present",
-    lead: "Migrate and build production real estate web platforms from legacy PHP/MySQL/XAMPP stacks to Next.js, Supabase, PostgreSQL, and Vercel.",
+    period: "2026",
+    lead: "Migrated and built production real estate web platforms from legacy PHP/MySQL/XAMPP stacks to Next.js, Supabase, PostgreSQL, and Vercel.",
     more: [
-      "Implement property listing workflows, client booking flows, admin CRUD dashboards, and third-party service integrations",
-      "Own responsive UI polish, database schema updates, and deployment checks across staging and production"
+      "Implemented property listing workflows, client booking flows, admin CRUD dashboards, and third-party service integrations",
+      "Owned responsive UI polish, database schema updates, and deployment checks across staging and production"
     ]
   },
   {
@@ -77,7 +77,11 @@ const stackRows = [
   },
   {
     category: "Backend & DB",
-    items: "Supabase, PostgreSQL, C# / .NET, PHP, Laravel, MySQL, Node.js, Express, REST APIs"
+    items: "Supabase, PostgreSQL, Python, C# / .NET, PHP, Laravel, MySQL, Node.js, Express, REST APIs"
+  },
+  {
+    category: "Automation",
+    items: "Zapier, monday.com, Python Scripting, Webhooks & Workflow Automation"
   },
   {
     category: "AI & Web3",

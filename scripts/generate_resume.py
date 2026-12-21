@@ -171,8 +171,8 @@ def build_resume():
     y = section(c, "Skills", y)
     skill_lines = [
         ("Frontend", "Next.js, React, TypeScript, JavaScript, Tailwind CSS, Bootstrap, responsive UI, dashboards"),
-        ("Backend and Data", "Supabase, PostgreSQL, PHP, MySQL, Node.js, Express, REST APIs, authentication, CRUD systems"),
-        ("Tools and Design", "Git, GitHub, Vercel, Cloudflare Turnstile, Figma, Adobe Photoshop, Adobe Illustrator, NC III Graphic Design"),
+        ("Backend & Automation", "Python, Supabase, PostgreSQL, PHP, MySQL, Node.js, REST APIs, Zapier, monday.com, Webhooks"),
+        ("Tools, AI & Design", "Git, GitHub, Vercel, AWS, Gemini AI, Solidity, EIP-712, Figma, Photoshop, Illustrator, NC III Graphic Design"),
     ]
     for label, value in skill_lines:
         draw_text(c, f"{label}: ", MARGIN_X, y, FONTS["bold"], 8.45, INK)
@@ -183,11 +183,11 @@ def build_resume():
     y = entry(
         c,
         "Officium Inc. / Marajo Group - Web Developer Intern",
-        "2026 - Present",
+        "2026",
         "Next.js, React, Supabase, PostgreSQL, Vercel, Tailwind CSS",
         [
-            "Develop and support production-facing web features across frontend and backend tasks, including dashboards, booking flows, responsive pages, and deployment checks.",
-            "Handle layout refinements, integration tasks, and maintenance updates while gaining real-world full-stack development experience.",
+            "Developed and supported production-facing web features across frontend and backend tasks, including dashboards, booking flows, responsive pages, and deployment checks.",
+            "Handled layout refinements, integration tasks, and maintenance updates across staging and production.",
         ],
         y,
     )
@@ -214,7 +214,7 @@ def build_resume():
         ),
         (
             "Marajo Group Real Estate Platform",
-            "2026 - Present",
+            "2026",
             "Next.js, Supabase, PostgreSQL, Vercel",
             "Built property listings, booking-system improvements, admin dashboard functionality, responsive UI updates, and deployment work.",
         ),

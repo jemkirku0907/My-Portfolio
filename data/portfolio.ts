@@ -206,7 +206,8 @@ export const projects = [
 
 export const skills = [
   { group: "Frontend", items: ["Next.js", "React", "Tailwind CSS", "TypeScript", "Responsive design"] },
-  { group: "Backend", items: ["C# / .NET", "Supabase", "PostgreSQL", "PHP", "MySQL", "REST APIs", "Node.js"] },
+  { group: "Backend", items: ["C# / .NET", "Python", "Supabase", "PostgreSQL", "PHP", "MySQL", "REST APIs", "Node.js"] },
+  { group: "Automation", items: ["Zapier", "monday.com", "Python Scripting", "Webhooks & Workflow Automation"] },
   { group: "Tools", items: ["Visual Studio", "VS Code", "Git/GitHub", "Vercel", "Netlify", "Figma", "Adobe Illustrator", "Adobe Photoshop"] },
   { group: "Design", items: ["Graphic design", "NC III certified", "Figma"] }
 ];
@@ -310,9 +311,9 @@ export const designSamples = [
 
 export const timeline = [
   {
-    year: "2026 - Present",
-    title: "Officium Inc. / Marajo Group",
-    body: "Currently working on real-world web projects for Officium Inc. and Marajo Group across Next.js, Supabase, Vercel, booking flows, dashboards, and integrations."
+    year: "2026",
+    title: "Officium Inc. / Marajo Group (Internship)",
+    body: "Completed web developer internship at Officium Inc. / Marajo Group, migrating client real estate platforms to Next.js, Supabase, and Vercel across booking flows, dashboards, and integrations."
   },
   {
     year: "Dec 2026",

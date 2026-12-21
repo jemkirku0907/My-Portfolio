@@ -36,7 +36,7 @@ export function answerPortfolioQuestion(prompt: string) {
       .join(", ")}. Click any project card to view its case study and details.`;
   }
 
-  if (includesAny(question, ["skill", "stack", "technology", "technologies", "tech", "language", "framework"])) {
+  if (includesAny(question, ["skill", "stack", "technology", "technologies", "tech", "language", "framework", "automation", "zapier", "monday", "python"])) {
     return skills.map((group) => `${group.group}: ${formatList(group.items)}`).join(" | ");
   }
 
