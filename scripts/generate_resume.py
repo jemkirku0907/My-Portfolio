@@ -191,6 +191,17 @@ def build_resume():
         ],
         y,
     )
+    y = entry(
+        c,
+        "University of Makati (CIT) - IT Help Desk Intern (Makati Internship Program)",
+        "Aug - Dec 2026",
+        "IT Support, Admin Controls, Troubleshooting, Student ID Capture",
+        [
+            "Managed help desk operations, admin system controls, and hardware/software troubleshooting for students and faculty.",
+            "Handled student ID photo capture and verification workflows at the Center for Information Technology (CIT).",
+        ],
+        y,
+    )
 
     y = section(c, "Selected Projects", y + 1)
     projects = [

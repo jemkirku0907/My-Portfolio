@@ -48,7 +48,7 @@ export function answerPortfolioQuestion(prompt: string) {
     return `Certificates include ${certificates.map((item) => `${item.name} (${item.issuer}, ${item.date})`).join("; ")}.`;
   }
 
-  if (includesAny(question, ["experience", "timeline", "officium", "marajo", "job", "intern"])) {
+  if (includesAny(question, ["experience", "timeline", "officium", "marajo", "job", "intern", "mip", "cit", "help desk", "helpdesk", "makati internship"])) {
     return timeline.map((item) => `${item.year} - ${item.title}: ${item.body}`).join(" | ");
   }
 

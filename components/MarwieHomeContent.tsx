@@ -30,6 +30,16 @@ const experienceRoles: ExperienceRole[] = [
     ]
   },
   {
+    role: "IT Help Desk & Technical Support Intern (MIP)",
+    org: "University of Makati — Center for Information Technology (CIT)",
+    period: "Aug – Dec 2026",
+    lead: "Served under the Makati Internship Program (MIP) at UMak CIT, handling IT help desk operations, admin panel controls, technical troubleshooting, and student ID processing.",
+    more: [
+      "Managed administrative system controls and resolved hardware, software, and account issues for students and faculty",
+      "Operated student ID photo capture and verification workflows during peak campus enrollment and issuance periods"
+    ]
+  },
+  {
     role: "Full-Stack Developer",
     org: "eLhui: Pawn to Ipon · Cebuana Lhuillier × AWS Hackathon (3rd Place)",
     period: "Dec 2026",

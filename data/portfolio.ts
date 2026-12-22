@@ -316,6 +316,11 @@ export const timeline = [
     body: "Completed web developer internship at Officium Inc. / Marajo Group, migrating client real estate platforms to Next.js, Supabase, and Vercel across booking flows, dashboards, and integrations."
   },
   {
+    year: "Aug – Dec 2026",
+    title: "UMak Center for Information Technology (CIT) — MIP Help Desk Intern",
+    body: "Served under the Makati Internship Program (MIP) at University of Makati CIT as IT Help Desk & Technical Support Intern—handling admin panel controls, technical troubleshooting, and student ID photo capture."
+  },
+  {
     year: "Dec 2026",
     title: "eLhui: Pawn to Ipon — 3rd Place (Cebuana Lhuillier × AWS Hackathon)",
     body: "Won 3rd Place in the Cebuana Lhuillier Hackathon in partnership with AWS by building eLhui: Pawn to Ipon, a Taglish-first web platform helping Filipinos transition from pawning to structured savings."
