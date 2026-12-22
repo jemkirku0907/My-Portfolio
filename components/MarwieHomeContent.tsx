@@ -686,7 +686,7 @@ export function CertificatesRowsSection() {
           Certificates
         </h2>
         <span className="text-[13px] tabular-nums text-[#9a9a9e] dark:text-[#66666c]">
-          0{certificates.length}
+          {String(certificates.length).padStart(2, "0")}
         </span>
       </div>
 

@@ -214,6 +214,15 @@ export const skills = [
 
 export const certificates = [
   {
+    name: "Find Insights with AI - Certificate of Course Completion",
+    issuer: "Cisco Networking Academy",
+    date: "12/2026",
+    category: "Certifications",
+    image: "/certificates/cisco-find-insights-with-ai-2026.png",
+    verifyUrl: "",
+    fileUrl: "/certificates/cisco-find-insights-with-ai-2026.pdf"
+  },
+  {
     name: "NC III Graphic Design",
     issuer: "TESDA",
     date: "05/2025",
