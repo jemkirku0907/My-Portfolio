@@ -415,7 +415,13 @@ export const communityPhotos = [
 export const assistantKnowledge = `
 Portfolio owner: ${profile.name}
 Title: ${profile.title}
+Location: ${profile.location}
 Summary: ${profile.tagline}
+Education: University of Makati (UMak) - BS Computer Science (2025 - 2029); Makati High School - TVL ICT Programming (2023 - 2025, TESDA NC III Visual Graphic Design).
+Services:
+${services.map((service) => `- ${service.title}: ${service.description}`).join("\n")}
+Experience & Timeline:
+${timeline.map((item) => `- ${item.year} — ${item.title}: ${item.body}`).join("\n")}
 Projects:
 ${projects.map((project) => `- ${project.name}: ${project.description} Tech: ${project.stack.join(", ")}. Status: ${project.status}.`).join("\n")}
 Skills:
