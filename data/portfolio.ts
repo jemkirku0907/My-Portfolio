@@ -214,6 +214,15 @@ export const skills = [
 
 export const certificates = [
   {
+    name: "Operating Systems Basics - Certificate of Course Completion",
+    issuer: "Cisco Networking Academy",
+    date: "12/2026",
+    category: "Certifications",
+    image: "/certificates/cisco-operating-systems-basics-2026.png",
+    verifyUrl: "",
+    fileUrl: "/certificates/cisco-operating-systems-basics-2026.pdf"
+  },
+  {
     name: "Find Insights with AI - Certificate of Course Completion",
     issuer: "Cisco Networking Academy",
     date: "12/2026",
