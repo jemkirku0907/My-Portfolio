@@ -214,6 +214,15 @@ export const skills = [
 
 export const certificates = [
   {
+    name: "JavaScript Essentials 1 - Statement of Achievement",
+    issuer: "Cisco Networking Academy & OpenEDG JS Institute",
+    date: "12/2026",
+    category: "Certifications",
+    image: "/certificates/cisco-javascript-essentials-1-2026.png",
+    verifyUrl: "",
+    fileUrl: "/certificates/cisco-javascript-essentials-1-2026.pdf"
+  },
+  {
     name: "Operating Systems Basics - Certificate of Course Completion",
     issuer: "Cisco Networking Academy",
     date: "12/2026",

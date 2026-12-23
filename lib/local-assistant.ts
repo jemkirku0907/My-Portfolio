@@ -41,7 +41,7 @@ export function answerPortfolioQuestion(prompt: string) {
     return `${matchedProject.name}: ${matchedProject.description} Tech used: ${formatList(matchedProject.stack)}. ${availability}`;
   }
 
-  if (includesAny(question, ["cisco", "operating systems", "find insights"])) {
+  if (includesAny(question, ["cisco", "operating systems", "find insights", "javascript essentials", "openedg"])) {
     const ciscoCerts = certificates.filter((c) => c.issuer.toLowerCase().includes("cisco"));
     return `Jemkirk holds ${ciscoCerts.length} Cisco Networking Academy verified credentials: ${ciscoCerts.map((c) => `${c.name} (${c.date})`).join("; ")}.`;
   }
