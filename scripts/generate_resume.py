@@ -266,6 +266,7 @@ def build_resume():
     y = section(c, "Communities, Training and Certifications", y + 1)
     certs = (
         "Member: Google Developer Group (GDG) Manila & AWS Community Philippines | "
+        "Basics of UI UX Strategy - UniAthena / CIQ UK, Dec 2026 | "
         "JavaScript Essentials 1, Operating Systems Basics & Find Insights with AI - Cisco Networking Academy, Dec 2026 | "
         "DevFest Manila 2026 Main Stage - GDG Manila, Nov 2026 | "
         "Frontier Tech Trends: AI for Scalable Startups - DICT IIDB, Dec 2026 | "

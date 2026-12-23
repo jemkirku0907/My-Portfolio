@@ -51,7 +51,7 @@ export function answerPortfolioQuestion(prompt: string) {
     return `Jemkirk has ${dictCerts.length} DICT certificates: ${dictCerts.map((c) => `${c.name} (${c.issuer}, ${c.date})`).join("; ")}.`;
   }
 
-  if (includesAny(question, ["certificate", "certification", "cert", "nc iii", "tesda", "devfest"])) {
+  if (includesAny(question, ["certificate", "certification", "cert", "nc iii", "tesda", "devfest", "uniathena", "ui ux", "cambridge"])) {
     return `Jemkirk holds ${certificates.length} certificates, including: ${certificates.map((item) => `${item.name} (${item.issuer}, ${item.date})`).join("; ")}.`;
   }
 

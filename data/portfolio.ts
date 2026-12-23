@@ -214,6 +214,15 @@ export const skills = [
 
 export const certificates = [
   {
+    name: "Basics of UI UX Strategy",
+    issuer: "UniAthena × Cambridge International Qualifications, UK",
+    date: "12/2026",
+    category: "Certifications",
+    image: "/certificates/uniathena-ui-ux-strategy-2026.png",
+    verifyUrl: "",
+    fileUrl: "/certificates/uniathena-ui-ux-strategy-2026.pdf"
+  },
+  {
     name: "JavaScript Essentials 1 - Statement of Achievement",
     issuer: "Cisco Networking Academy & OpenEDG JS Institute",
     date: "12/2026",
